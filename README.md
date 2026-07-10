@@ -19,8 +19,8 @@ dockermgr update commitment
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/commitment/commitment/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/commitment/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/commitment/commitment/latest/rootfs"
+mkdir -p "/srv/$USER/docker/commitment/rootfs"
 git clone "https://github.com/dockermgr/commitment" "$HOME/.local/share/CasjaysDev/dockermgr/commitment"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/commitment/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=commitment
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/commitment/commitment/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/commitment/commitment/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/commitment/commitment/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/commitment/commitment/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
